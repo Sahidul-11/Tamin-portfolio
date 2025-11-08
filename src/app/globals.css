@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+body {
+  font-family: "Inter", sans-serif;
+  background: linear-gradient(120deg,rgb(15, 23, 42), #1a2a4e, #312e81, #1e293b, #164e63) ,rgb(15, 23, 42);
+  background-size: 300% 300%;
+  animation: aurora 12s ease infinite;
+  color: #f8fafc;
+  min-height: 100vh;
+}
+
+@keyframes aurora {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* linear-gradient(to top, rgb(15, 23, 42), rgb(88, 28, 135), rgb(15, 23, 42)) */
