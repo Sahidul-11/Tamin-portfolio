@@ -1,7 +1,7 @@
 
-import React from 'react'
+import React from 'react';
 
-export default function ExperienceCard({ role, date, details }) {
+const ExperienceCard = ({ role, date, details }) => {
   return (
     <div className="bg-white p-6 rounded-lg shadow hover:shadow-md transition">
       <h3 className="text-xl font-semibold text-blue-600">{role}</h3>
@@ -10,5 +10,7 @@ export default function ExperienceCard({ role, date, details }) {
         {details.map((d, i) => <li key={i}>{d}</li>)}
       </ul>
     </div>
-  )
-}
+  );
+};
+
+export default ExperienceCard;

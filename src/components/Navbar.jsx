@@ -1,117 +1,152 @@
-// import Link from "next/link";
-
-// export default function Navbar() {
-//   return (
-//     <nav className="flex justify-between items-center px-8 py-4 shadow bg-white sticky top-0 z-50">
-//       <h1 className="text-2xl font-bold text-blue-600">Tamim</h1>
-//       <ul className="flex gap-6 text-gray-700 font-medium">
-//         <li><Link href="/">Home</Link></li>
-//         <li><Link href="/about">About</Link></li>
-//         <li><Link href="/experience">Experience</Link></li>
-//         <li><Link href="/achievements">Achievements</Link></li>
-//         <li><Link href="/contact">Contact</Link></li>
-//       </ul>
-//     </nav>
-//   );
-// }
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import { Menu, X, ExternalLink } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X, ExternalLink } from "lucide-react";
+
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768) {
-        setIsMenuOpen(false);
-      }
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-  const navLinks = [{
-    href: "#work",
-    text: "Work"
-  }, {
-    href: "#about",
-    text: "About"
-  }, {
-    href: "#services",
-    text: "Services"
-  }, {
-    href: "#blog",
-    text: "Blog"
-  }, {
-    href: "#contact",
-    text: "Contact"
-  }];
-  return <header className={`w-full transition-all duration-300 ${isScrolled ? ' backdrop-blur-lg shadow-lg' : 'bg-white/9 dark:bg-gray-900/80 backdrop-blur-md'} border-b border-gray-200 dark:border-gray-800`}>
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 max-w-7xl">
-        <div className="flex h-14 sm:h-16 lg:h-20 items-center justify-between">
-          {}
-          <div className="flex items-center">
-            <a href="#" className="flex items-center space-x-2 group">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 bg-gray-900 dark:bg-gray-50 rounded-full flex items-center justify-center transition-transform group-hover:scale-110">
-                <span className="text-white dark:text-gray-900 font-bold text-base sm:text-lg lg:text-xl">S</span>
-              </div>
-              <span className="font-bold text-lg sm:text-xl lg:text-2xl text-gray-900 dark:text-gray-100">Sera UI</span>
-            </a>
-          </div>
+  const pathname = usePathname();
 
-          {}
-          <nav className="hidden md:flex items-center space-x-4 lg:space-x-6 xl:space-x-8">
-            {navLinks.map(link => <a key={link.text} href={link.href} className="text-sm lg:text-base font-medium text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors relative group">
-                {link.text}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gray-900 dark:bg-gray-100 transition-all duration-300 group-hover:w-full"></span>
-              </a>)}
+  // Scroll effect runs ONLY on client
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 10);
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const navLinks = [
+    { href: "/", text: "Home" },
+    { href: "/about", text: "About" },
+    { href: "/experience", text: "Experience" },
+    { href: "/achievements", text: "Achievements" },
+    { href: "/contact", text: "Contact" },
+  ];
+
+  return (
+    <header
+      className={`w-full fixed top-0 z-50 transition-all duration-300 border-b border-white/10 
+        ${isScrolled ? "bg-white/5 backdrop-blur-xl shadow-[0_4px_20px_rgba(0,0,0,0.35)]" : 
+                       "bg-transparent backdrop-blur-md"}
+      `}
+    >
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="flex h-16 items-center justify-between">
+
+          {/* Logo */}
+          <Link href="/" className="flex items-center space-x-3 group">
+            <div className="w-10 h-10 rounded-full bg-indigo-600/20 border border-indigo-400/30 
+              flex items-center justify-center shadow-[0_0_15px_rgba(99,102,241,0.4)]
+              group-hover:scale-110 transition">
+              <span className="text-indigo-300 font-bold text-xl">T</span>
+            </div>
+            <span className="text-slate-100 font-semibold text-xl tracking-wide">
+              Tamim
+            </span>
+          </Link>
+
+          {/* Desktop Nav */}
+          <nav className="hidden md:flex items-center space-x-8">
+            {navLinks.map((link) => {
+              const isActive = pathname === link.href;
+
+              return (
+                <Link
+                  key={link.text}
+                  href={link.href}
+                  className={`relative transition group text-sm 
+                    ${isActive ? "text-indigo-400" : "text-slate-300"}
+                    hover:text-indigo-300`}
+                >
+                  {link.text}
+                  <span
+                    className={`absolute left-0 -bottom-1 h-0.5 transition-all duration-300 
+                    ${isActive ? "w-full bg-indigo-400" : "w-0 bg-indigo-400 group-hover:w-full"}`}
+                  ></span>
+                </Link>
+              );
+            })}
           </nav>
 
-          {}
-          <div className="hidden md:flex items-center space-x-2 lg:space-x-3">
-            <a href="#" className="flex items-center space-x-1.5 lg:space-x-2 px-3 lg:px-4 py-1.5 lg:py-2 text-xs lg:text-sm font-medium text-gray-800 dark:text-gray-200 border border-gray-300 dark:border-gray-700 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-all hover:shadow-md">
-              <span>Resume</span>
-              <ExternalLink className="h-3 w-3 lg:h-4 lg:w-4" />
-            </a>
-            <button className="px-4 lg:px-6 py-1.5 lg:py-2 text-xs lg:text-sm font-medium bg-gray-900 text-white dark:bg-gray-50 dark:text-gray-900 rounded-md hover:bg-gray-800 dark:hover:bg-gray-200 transition-all shadow-sm hover:shadow-lg transform hover:scale-105">
+          {/* Desktop Buttons */}
+          <div className="hidden md:flex items-center space-x-4">
+            <Link
+              href="/resume.pdf"
+              className="flex items-center gap-2 px-4 py-2 text-sm rounded-md 
+              border border-indigo-400/30 text-indigo-200 hover:bg-indigo-500/10 transition
+              shadow-[0_0_12px_rgba(99,102,241,0.25)]"
+            >
+              Resume <ExternalLink className="w-4 h-4" />
+            </Link>
+
+            <button className="px-5 py-2 text-sm font-medium rounded-md
+              bg-indigo-600 text-white hover:bg-indigo-500 transition
+              shadow-[0_0_18px_rgba(99,102,241,0.5)] hover:scale-105">
               Hire Me
             </button>
           </div>
 
-          {}
-          <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="md:hidden p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-md transition-colors" aria-label="Toggle menu">
-            {isMenuOpen ? <X className="h-5 w-5 sm:h-6 sm:w-6" /> : <Menu className="h-5 w-5 sm:h-6 sm:w-6" />}
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="md:hidden text-slate-200 p-2 rounded-md hover:bg-white/10 transition"
+          >
+            {isMenuOpen ? <X /> : <Menu />}
           </button>
         </div>
 
-        {}
-        <div className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${isMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
-          <div className="py-4 border-t border-gray-200 dark:border-gray-800">
-            <div className="flex flex-col space-y-1">
-              {navLinks.map(link => <a key={link.text} href={link.href} onClick={() => setIsMenuOpen(false)} className="px-3 py-2.5 text-sm sm:text-base font-medium text-gray-600 dark:text-gray-300 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
-                  {link.text}
-                </a>)}
-              <div className="pt-4 mt-2 border-t border-gray-200 dark:border-gray-700 flex flex-col space-y-2">
-                <a href="#" className="flex items-center justify-center space-x-2 px-3 py-2.5 text-sm font-medium border border-gray-300 dark:border-gray-700 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
-                  <span>Resume</span>
-                  <ExternalLink className="h-4 w-4" />
-                </a>
-                <button className="px-3 py-2.5 text-sm font-medium bg-gray-900 text-white dark:bg-gray-50 dark:text-gray-900 rounded-md hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors">
+        {/* Mobile Menu */}
+        <div
+          className={`md:hidden overflow-hidden transition-all duration-300 
+            ${isMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"}`}
+        >
+          <div className="py-4 border-t border-white/10">
+            <div className="flex flex-col space-y-2">
+
+              {navLinks.map((link) => {
+                const isActive = pathname === link.href;
+
+                return (
+                  <Link
+                    key={link.text}
+                    href={link.href}
+                    onClick={() => setIsMenuOpen(false)}
+                    className={`
+                      px-3 py-3 rounded-md transition
+                      ${isActive ? "bg-indigo-600/20 text-indigo-300" : "text-slate-200"}
+                      hover:bg-white/10
+                    `}
+                  >
+                    {link.text}
+                  </Link>
+                );
+              })}
+
+              <div className="border-t border-white/10 pt-4 mt-2 flex flex-col space-y-3">
+                <Link
+                  href="/resume.pdf"
+                  className="flex items-center justify-center gap-2 px-3 py-3 
+                  rounded-md border border-indigo-400/30 text-indigo-200
+                  hover:bg-indigo-500/10 transition"
+                >
+                  Resume <ExternalLink className="w-4 h-4" />
+                </Link>
+
+                <button className="px-3 py-3 bg-indigo-600 text-white rounded-md hover:bg-indigo-500 transition">
                   Hire Me
                 </button>
               </div>
+
             </div>
           </div>
         </div>
+
       </div>
-    </header>;
+    </header>
+  );
 };
 
 export default Navbar;
